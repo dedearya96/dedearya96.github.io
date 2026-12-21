@@ -26,6 +26,8 @@ import {
   CheckCircle2,
 } from "lucide-react";
 import { useState } from "react";
+import Portfolio from "./components/Portfolio.jsx";
+import SectionTitle from "./components/SectionTitle.jsx";
 
 const skills = [
   {
@@ -122,30 +124,13 @@ const techIcons = [
   "python", "git", "github", "tailwind",
 ];
 
-function SectionTitle({ eyebrow, title, description }) {
-  return (
-    <div className="mb-14">
-      <p className="mb-3 text-sm font-semibold uppercase tracking-[0.3em] text-sky-400">
-        {eyebrow}
-      </p>
-      <h2 className="text-3xl font-bold tracking-tight text-white md:text-5xl">
-        {title}
-      </h2>
-      {description && (
-        <p className="mt-4 max-w-2xl leading-7 text-slate-400">
-          {description}
-        </p>
-      )}
-    </div>
-  );
-}
-
 function App() {
   const [menuOpen, setMenuOpen] = useState(false);
 
   const navItems = [
     ["Home", "#home"],
     ["About", "#about"],
+    ["Portfolio", "#portfolio"],
     ["Skills", "#skills"],
     ["Education", "#education"],
     ["Contact", "#contact"],
@@ -176,12 +161,12 @@ function App() {
             DEDEARYA<span className="text-sky-400">.DEV</span>
           </a>
 
-          <div className="hidden items-center gap-9 md:flex">
+          <div className="hidden items-center gap-5 md:flex lg:gap-8">
             {navItems.map(([name, link]) => (
               <a
                 key={name}
                 href={link}
-                className="text-sm text-slate-400 transition hover:text-sky-400"
+                className="whitespace-nowrap text-sm text-slate-400 transition hover:text-sky-400"
               >
                 {name}
               </a>
@@ -453,6 +438,9 @@ function App() {
         </div>
       </section>
 
+      {/* Portfolio */}
+      <Portfolio />
+
       {/* Skills */}
       <section id="skills" className="relative scroll-mt-24 px-6 py-28 lg:px-10">
         <div className="mx-auto max-w-7xl">
@@ -463,7 +451,7 @@ function App() {
             viewport={{ once: true }}
           >
             <SectionTitle
-              eyebrow="02 — Technical Expertise"
+              eyebrow="03 — Technical Expertise"
               title="Skills & Technologies"
               description="Technologies and tools listed in my technical skill set."
             />
@@ -529,7 +517,7 @@ function App() {
             viewport={{ once: true }}
           >
             <SectionTitle
-              eyebrow="03 — Academic Background"
+              eyebrow="04 — Academic Background"
               title="Education"
               description="My educational journey and academic background."
             />
@@ -589,7 +577,7 @@ function App() {
             viewport={{ once: true }}
           >
             <SectionTitle
-              eyebrow="04 — Professional Development"
+              eyebrow="05 — Professional Development"
               title="Certificates"
               description="Training and certifications included in my professional profile."
             />
@@ -654,7 +642,7 @@ function App() {
             viewport={{ once: true }}
           >
             <p className="mb-4 text-sm font-semibold uppercase tracking-[0.3em] text-sky-400">
-              05 — Get In Touch
+              06 — Get In Touch
             </p>
             <h2 className="text-4xl font-black leading-tight md:text-6xl">
               Let's Build Something

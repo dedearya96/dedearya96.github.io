@@ -1,0 +1,98 @@
+{
+  "generatedAt": "2026-12-21T09:00:00.000Z",
+  "projects": [
+    {
+      "slug": "bondolrental",
+      "url": "https://bondolrental.freedev.app/",
+      "host": "bondolrental.freedev.app",
+      "name": "Bondol Rental",
+      "kicker": "Premium Motorcycle Rental in Bali",
+      "summary": "Ride Bali on your own terms — a premium motorcycle rental platform with instant availability checks, quick booking, and a complete admin dashboard.",
+      "category": "Rental & Booking",
+      "features": [
+        "Quick Booking",
+        "Availability Check",
+        "Admin Dashboard",
+        "WhatsApp"
+      ],
+      "accent": {
+        "from": "#38BDF8",
+        "to": "#6366F1",
+        "rgb": "56, 189, 248"
+      },
+      "screenshot": "/portfolio/bondolrental.jpg",
+      "meta": {
+        "title": "bondolrental.freedev.app",
+        "description": null,
+        "image": null,
+        "logo": "https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://freedev.app/&size=128",
+        "publisher": "freedev.app",
+        "lang": null
+      },
+      "provider": "microlink",
+      "fetchedAt": "2026-12-21T09:00:00.000Z"
+    },
+    {
+      "slug": "bondolspa",
+      "url": "https://bondolspa.freedev.app/",
+      "host": "bondolspa.freedev.app",
+      "name": "Bondol Spa",
+      "kicker": "Authentic Balinese Spa & Wellness",
+      "summary": "A serene spa and wellness retreat website featuring treatment menus, online reservations, guest testimonials, and curated articles.",
+      "category": "Spa & Wellness",
+      "features": [
+        "Online Reservation",
+        "Treatment Menu",
+        "Testimonials",
+        "Articles"
+      ],
+      "accent": {
+        "from": "#F1D492",
+        "to": "#5FBF8F",
+        "rgb": "134, 207, 160"
+      },
+      "screenshot": "/portfolio/bondolspa.jpg",
+      "meta": {
+        "title": "Bondol Spa | Oase Relaksasi & Pijat Tradisional di Manggis, Karangasem, Bali",
+        "description": "Bondol Spa - Pusat Relaksasi, Pijat Tradisional Bali, Lulur Herbal, dan Perawatan Tubuh Terbaik di Jl. Raya Manggis, Kecamatan Manggis, Kabupaten Karangasem, Bali 80871.",
+        "image": "https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=800&q=80",
+        "logo": "https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://freedev.app/&size=128",
+        "publisher": "freedev.app",
+        "lang": "id"
+      },
+      "provider": "microlink",
+      "fetchedAt": "2026-12-21T09:00:00.000Z"
+    },
+    {
+      "slug": "bondoltour",
+      "url": "https://bondoltour.freedev.app/",
+      "host": "bondoltour.freedev.app",
+      "name": "Bondol Tour",
+      "kicker": "Japan Premium Travel",
+      "summary": "A premium Japan travel platform presenting curated tour packages, seasonal galleries, travel articles, and free WhatsApp consultation.",
+      "category": "Travel & Tour",
+      "features": [
+        "Tour Packages",
+        "Galleries",
+        "Articles",
+        "Free Consultation"
+      ],
+      "accent": {
+        "from": "#F7D07C",
+        "to": "#F0728F",
+        "rgb": "244, 146, 128"
+      },
+      "screenshot": "/portfolio/bondoltour.jpg",
+      "meta": {
+        "title": "Bondol Tour | Wisata Jepang Premium",
+        "description": "Bondol Tour - Paket Wisata Jepang Premium",
+        "image": "https://bondoltour.freedev.app/storage/packages/AX9wEO4SAvjQyz4KEnXs897IOrKt95E6MRFzk1Qc.jpg",
+        "logo": "https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://freedev.app/&size=128",
+        "publisher": "freedev.app",
+        "lang": "id"
+      },
+      "provider": "microlink",
+      "fetchedAt": "2026-12-21T09:00:00.000Z"
+    }
+  ]
+}

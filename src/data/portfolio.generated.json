@@ -1,6 +1,130 @@
 {
-  "generatedAt": "2026-12-21T09:00:00.000Z",
+  "generatedAt": "2026-12-22T09:00:00.000Z",
   "projects": [
+    {
+      "slug": "bondolresto",
+      "url": "https://bondolresto.freehosting.dev/",
+      "host": "bondolresto.freehosting.dev",
+      "name": "Bondol Resto",
+      "kicker": "Fine Dining Nusantara · Bandung",
+      "summary": "A warm fine dining Nusantara experience in Bandung — seasonal plates, signature drinks, table reservations, and curated stories.",
+      "category": "Restaurant & Dining",
+      "features": [
+        "Table Reservation",
+        "Signature Menu",
+        "Gallery",
+        "Articles"
+      ],
+      "accent": {
+        "from": "#F5DCA8",
+        "to": "#D9A552",
+        "rgb": "230, 184, 96"
+      },
+      "screenshot": "/portfolio/bondolresto.jpg",
+      "meta": {
+        "title": "Bondol Resto — Cita Rasa Nusantara, Sentuhan Kelas Dunia",
+        "description": "Nikmati pengalaman fine dining Nusantara di Bondol Resto Bandung. Menu steak, salmon, pasta, hidangan penutup, dan minuman signature dari bahan musiman terbaik.",
+        "image": null,
+        "logo": "https://t2.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://freehosting.dev/?i=1&size=128",
+        "publisher": "Bondol Resto",
+        "lang": "id"
+      },
+      "provider": "microlink",
+      "fetchedAt": "2026-12-22T09:00:00.000Z"
+    },
+    {
+      "slug": "bondolgarage",
+      "url": "https://bondolgarage.freedev.app/",
+      "host": "bondolgarage.freedev.app",
+      "name": "Bondol Garage",
+      "kicker": "Premium Motorcycle Atelier",
+      "summary": "A private showroom on two wheels — a handpicked premium motorcycle collection with live availability, concierge booking, and a curated journal.",
+      "category": "Rental & Booking",
+      "features": [
+        "Reserve Your Ride",
+        "Live Availability",
+        "Curated Collection",
+        "Concierge"
+      ],
+      "accent": {
+        "from": "#EED0A0",
+        "to": "#A8844F",
+        "rgb": "196, 160, 105"
+      },
+      "screenshot": "/portfolio/bondolgarage.jpg",
+      "meta": {
+        "title": "bondolgarage.freedev.app",
+        "description": null,
+        "image": null,
+        "logo": "https://t2.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://freedev.app/&size=128",
+        "publisher": "freedev.app",
+        "lang": null
+      },
+      "provider": "microlink",
+      "fetchedAt": "2026-12-22T09:00:00.000Z"
+    },
+    {
+      "slug": "bondolspa2",
+      "url": "https://bondolspa2.infinityfree.io/",
+      "host": "bondolspa2.infinityfree.io",
+      "name": "Bondol Spa V2",
+      "kicker": "Signature Rituals & Azure Serenity",
+      "summary": "A reimagined spa experience with the signature Azure Serenity ritual, treatment packages, online reservations, and wellness articles.",
+      "category": "Spa & Wellness",
+      "features": [
+        "Online Reservation",
+        "Signature Ritual",
+        "Testimonials",
+        "Articles"
+      ],
+      "accent": {
+        "from": "#C4E6FB",
+        "to": "#5B9BE0",
+        "rgb": "120, 176, 235"
+      },
+      "screenshot": "/portfolio/bondolspa2.jpg",
+      "meta": {
+        "title": "Bondol Spa V2 | Oase Relaksasi & Pijat Tradisional di Manggis, Karangasem, Bali",
+        "description": "Bondol Spa V2 - Pusat Relaksasi, Pijat Tradisional Bali, Lulur Herbal, dan Perawatan Tubuh Terbaik di Jl. Raya Manggis, Kecamatan Manggis, Kabupaten Karangasem, Bali 80871.",
+        "image": "https://images.pexels.com/photos/5240679/pexels-photo-5240679.jpeg?auto=compress&cs=tinysrgb&w=800",
+        "logo": "https://t2.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://infinityfree.io/?i=1&size=128",
+        "publisher": "Bondol Spa V2",
+        "lang": "id"
+      },
+      "provider": "microlink",
+      "fetchedAt": "2026-12-22T09:00:00.000Z"
+    },
+    {
+      "slug": "bondoltour2",
+      "url": "https://bondoltour.freehosting.dev/",
+      "host": "bondoltour.freehosting.dev",
+      "name": "Bondol Tour Japan",
+      "kicker": "Japan Private Journeys",
+      "summary": "Seasonal private journeys across Japan — Sakura, Natsu, Koyo, and Fuyu collections with curated stays, galleries, and private consultation.",
+      "category": "Travel & Tour",
+      "features": [
+        "Seasonal Collection",
+        "Tour Packages",
+        "Galleries",
+        "Private Consultation"
+      ],
+      "accent": {
+        "from": "#EED2A0",
+        "to": "#D27B8C",
+        "rgb": "222, 164, 138"
+      },
+      "screenshot": "/portfolio/bondoltour2.jpg",
+      "meta": {
+        "title": "Bondol Tour Japan | Wisata Jepang Premium",
+        "description": "Bondol Tour Japan - Paket Wisata Jepang Premium",
+        "image": "https://images.unsplash.com/photo-1492571350019-22de08371fd3?w=1400&q=80",
+        "logo": "https://t2.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://freehosting.dev/?i=1&size=128",
+        "publisher": "freehosting.dev",
+        "lang": "id"
+      },
+      "provider": "microlink",
+      "fetchedAt": "2026-12-22T09:00:00.000Z"
+    },
     {
       "slug": "bondolrental",
       "url": "https://bondolrental.freedev.app/",
@@ -30,7 +154,7 @@
         "lang": null
       },
       "provider": "microlink",
-      "fetchedAt": "2026-12-21T09:00:00.000Z"
+      "fetchedAt": "2026-12-21T11:56:43.434Z"
     },
     {
       "slug": "bondolspa",
@@ -56,12 +180,12 @@
         "title": "Bondol Spa | Oase Relaksasi & Pijat Tradisional di Manggis, Karangasem, Bali",
         "description": "Bondol Spa - Pusat Relaksasi, Pijat Tradisional Bali, Lulur Herbal, dan Perawatan Tubuh Terbaik di Jl. Raya Manggis, Kecamatan Manggis, Kabupaten Karangasem, Bali 80871.",
         "image": "https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=800&q=80",
-        "logo": "https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://freedev.app/&size=128",
-        "publisher": "freedev.app",
+        "logo": "https://t0.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://freedev.app/?i=1&size=128",
+        "publisher": "Bondol Spa",
         "lang": "id"
       },
       "provider": "microlink",
-      "fetchedAt": "2026-12-21T09:00:00.000Z"
+      "fetchedAt": "2026-12-21T11:56:45.126Z"
     },
     {
       "slug": "bondoltour",
@@ -87,12 +211,12 @@
         "title": "Bondol Tour | Wisata Jepang Premium",
         "description": "Bondol Tour - Paket Wisata Jepang Premium",
         "image": "https://bondoltour.freedev.app/storage/packages/AX9wEO4SAvjQyz4KEnXs897IOrKt95E6MRFzk1Qc.jpg",
-        "logo": "https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://freedev.app/&size=128",
+        "logo": "https://t0.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://freedev.app/?i=1&size=128",
         "publisher": "freedev.app",
         "lang": "id"
       },
       "provider": "microlink",
-      "fetchedAt": "2026-12-21T09:00:00.000Z"
+      "fetchedAt": "2026-12-21T11:56:47.873Z"
     }
   ]
 }

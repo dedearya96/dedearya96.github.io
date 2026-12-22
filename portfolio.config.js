@@ -4,7 +4,53 @@
 // and enriches these entries with real metadata (title, description, og:image,
 // screenshot). Fields defined here act as curated overrides / fallbacks,
 // which is useful when a site does not expose Open Graph tags.
+//
+// Order matters: entries are rendered top-to-bottom as listed here.
 export const portfolioProjects = [
+  {
+    slug: "bondolresto",
+    url: "https://bondolresto.freehosting.dev/",
+    name: "Bondol Resto",
+    kicker: "Fine Dining Nusantara · Bandung",
+    summary:
+      "A warm fine dining Nusantara experience in Bandung — seasonal plates, signature drinks, table reservations, and curated stories.",
+    category: "Restaurant & Dining",
+    features: ["Table Reservation", "Signature Menu", "Gallery", "Articles"],
+    accent: { from: "#F5DCA8", to: "#D9A552", rgb: "230, 184, 96" },
+  },
+  {
+    slug: "bondolgarage",
+    url: "https://bondolgarage.freedev.app/",
+    name: "Bondol Garage",
+    kicker: "Premium Motorcycle Atelier",
+    summary:
+      "A private showroom on two wheels — a handpicked premium motorcycle collection with live availability, concierge booking, and a curated journal.",
+    category: "Rental & Booking",
+    features: ["Reserve Your Ride", "Live Availability", "Curated Collection", "Concierge"],
+    accent: { from: "#EED0A0", to: "#A8844F", rgb: "196, 160, 105" },
+  },
+  {
+    slug: "bondolspa2",
+    url: "https://bondolspa2.infinityfree.io/",
+    name: "Bondol Spa V2",
+    kicker: "Signature Rituals & Azure Serenity",
+    summary:
+      "A reimagined spa experience with the signature Azure Serenity ritual, treatment packages, online reservations, and wellness articles.",
+    category: "Spa & Wellness",
+    features: ["Online Reservation", "Signature Ritual", "Testimonials", "Articles"],
+    accent: { from: "#C4E6FB", to: "#5B9BE0", rgb: "120, 176, 235" },
+  },
+  {
+    slug: "bondoltour2",
+    url: "https://bondoltour.freehosting.dev/",
+    name: "Bondol Tour Japan",
+    kicker: "Japan Private Journeys",
+    summary:
+      "Seasonal private journeys across Japan — Sakura, Natsu, Koyo, and Fuyu collections with curated stays, galleries, and private consultation.",
+    category: "Travel & Tour",
+    features: ["Seasonal Collection", "Tour Packages", "Galleries", "Private Consultation"],
+    accent: { from: "#EED2A0", to: "#D27B8C", rgb: "222, 164, 138" },
+  },
   {
     slug: "bondolrental",
     url: "https://bondolrental.freedev.app/",

@@ -99,7 +99,7 @@ function ProjectCard({ project, index }) {
                 className="h-full w-full object-cover object-top transition duration-700 ease-out group-hover:scale-[1.06]"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#0A1120]/75 via-transparent to-transparent" />
-              <span className="absolute left-4 top-4 inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-black/50 px-3 py-1.5 text-[11px] font-semibold text-white backdrop-blur-md">
+              <span className="absolute bottom-4 left-4 inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-black/50 px-3 py-1.5 text-[11px] font-semibold text-white backdrop-blur-md">
                 <span
                   className="h-1.5 w-1.5 rounded-full"
                   style={{ backgroundColor: from }}
@@ -203,7 +203,7 @@ function Portfolio() {
             }
           />
 
-          <div className="grid gap-6 lg:grid-cols-3">
+          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {projects.map((project, index) => (
               <ProjectCard
                 key={project.slug}
@@ -211,32 +211,71 @@ function Portfolio() {
                 index={index}
               />
             ))}
-          </div>
 
-          <motion.div
-            variants={cardReveal}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-            className="mt-8 flex flex-col items-center justify-between gap-5 rounded-2xl border border-white/[0.08] bg-gradient-to-r from-sky-500/[0.07] via-transparent to-indigo-500/[0.07] px-6 py-6 text-center sm:flex-row sm:text-left md:px-8"
-          >
-            <div>
-              <p className="text-sm font-semibold text-slate-100">
-                Have a similar product in mind?
-              </p>
-              <p className="mt-1 max-w-2xl text-sm leading-6 text-slate-400">
-                I build web apps end-to-end — from UI/UX and frontend polish
-                to backend architecture and deployment.
-              </p>
-            </div>
-            <a
-              href="#contact"
-              className="inline-flex shrink-0 items-center gap-2 rounded-full border border-sky-400/30 bg-sky-400/10 px-5 py-3 text-sm font-semibold text-sky-300 transition hover:bg-sky-400 hover:text-slate-950"
+            {/* CTA panel spans the remaining columns so the grid always stays balanced */}
+            <motion.div
+              variants={cardReveal}
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true, margin: "-80px" }}
+              className="relative flex flex-col justify-center overflow-hidden rounded-[1.9rem] border border-white/[0.08] bg-gradient-to-br from-[#12213A] via-[#0C1526] to-[#0A1120] p-8 md:p-10 lg:col-span-2"
             >
-              Start a Project
-              <ArrowUpRight size={16} />
-            </a>
-          </motion.div>
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-sky-500/20 blur-[90px]"
+              />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -bottom-28 left-1/4 h-72 w-72 rounded-full bg-indigo-500/20 blur-[100px]"
+              />
+
+              <div className="relative">
+                <span className="inline-flex items-center gap-2 rounded-full border border-sky-400/20 bg-sky-400/[0.08] px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.22em] text-sky-300">
+                  <Sparkles size={13} />
+                  Open for Collaboration
+                </span>
+
+                <h3 className="mt-6 max-w-xl text-3xl font-black leading-tight tracking-tight text-white md:text-4xl">
+                  Have a similar product in mind?
+                  <span className="block bg-gradient-to-r from-sky-300 via-blue-400 to-indigo-400 bg-clip-text text-transparent">
+                    Let&apos;s build it together.
+                  </span>
+                </h3>
+
+                <p className="mt-5 max-w-xl leading-8 text-slate-400">
+                  I build web apps end-to-end — from UI/UX design and frontend
+                  polish to backend architecture, REST API integration, and
+                  deployment.
+                </p>
+
+                <div className="mt-6 flex flex-wrap gap-2">
+                  {["Web Applications", "UI/UX Design", "REST API", "Deployment"].map(
+                    (item) => (
+                      <span
+                        key={item}
+                        className="rounded-lg border border-white/[0.07] bg-white/[0.04] px-3 py-2 text-xs font-medium text-slate-300"
+                      >
+                        {item}
+                      </span>
+                    ),
+                  )}
+                </div>
+
+                <div className="mt-8">
+                  <a
+                    href="#contact"
+                    className="group/cta inline-flex items-center gap-2 rounded-full bg-sky-400 px-6 py-3.5 text-sm font-bold text-slate-950 transition hover:bg-sky-300"
+                  >
+                    Start a Project
+                    <ArrowUpRight
+                      size={16}
+                      className="transition-transform duration-300 group-hover/cta:-translate-y-0.5 group-hover/cta:translate-x-0.5"
+                    />
+                  </a>
+                </div>
+              </div>
+            </motion.div>
+          </div>
         </motion.div>
       </div>
     </section>

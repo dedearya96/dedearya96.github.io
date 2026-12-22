@@ -1,6 +1,7 @@
 import fs from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import Jimp from "jimp";
 import { portfolioProjects } from "../portfolio.config.js";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -11,6 +12,8 @@ export const SCREENSHOT_DIR = path.join(ROOT, "public", "portfolio");
 const MICROLINK_ENDPOINT = "https://api.microlink.io/";
 const VIEWPORT = { width: 1440, height: 900 };
 const SCREENSHOT_EXTENSIONS = ["jpg", "jpeg", "png", "webp"];
+const SCREENSHOT_MAX_WIDTH = 1200;
+const SCREENSHOT_JPEG_QUALITY = 82;
 
 const ENTITIES = { amp: "&", quot: '"', apos: "'", lt: "<", gt: ">" };
 
@@ -155,18 +158,23 @@ async function findExistingScreenshot(slug) {
 }
 
 async function saveScreenshot(slug, screenshotUrl) {
-  const urlExt = path.extname(new URL(screenshotUrl).pathname).slice(1).toLowerCase();
-  const ext = SCREENSHOT_EXTENSIONS.includes(urlExt) ? urlExt : "png";
-  const fileName = `${slug}.${ext}`;
-
   const buffer = await withTimeout(async (signal) => {
     const res = await fetch(screenshotUrl, { signal });
     if (!res.ok) throw new Error(`Screenshot download failed (${res.status})`);
     return Buffer.from(await res.arrayBuffer());
   }, 60000);
 
+  // Re-encode to a lightweight JPEG (screenshots are ~16:10, 1200px wide).
+  const image = await Jimp.read(buffer);
+  if (image.bitmap.width > SCREENSHOT_MAX_WIDTH) {
+    image.resize(SCREENSHOT_MAX_WIDTH, Jimp.AUTO);
+  }
+  image.quality(SCREENSHOT_JPEG_QUALITY);
+  const output = await image.getBufferAsync(Jimp.MIME_JPEG);
+
+  const fileName = `${slug}.jpg`;
   await fs.mkdir(SCREENSHOT_DIR, { recursive: true });
-  await fs.writeFile(path.join(SCREENSHOT_DIR, fileName), buffer);
+  await fs.writeFile(path.join(SCREENSHOT_DIR, fileName), output);
 
   // Remove stale screenshot files with another extension for the same slug.
   const files = await fs.readdir(SCREENSHOT_DIR);

@@ -1,6 +1,37 @@
 {
-  "generatedAt": "2026-12-22T09:00:00.000Z",
+  "generatedAt": "2026-12-23T09:00:00.000Z",
   "projects": [
+    {
+      "slug": "bondolculinary",
+      "url": "https://bondolculinary.freedev.app/",
+      "host": "bondolculinary.freedev.app",
+      "name": "Bondol Culinary",
+      "kicker": "Balinese Fine Dining · Canggu",
+      "summary": "A modern taste of Bali in Canggu — babi guling, bebek betutu, sate lilit, and signature drinks crafted from fresh local ingredients.",
+      "category": "Culinary & Dining",
+      "features": [
+        "Table Reservation",
+        "Signature Menu",
+        "Gallery",
+        "Articles"
+      ],
+      "accent": {
+        "from": "#F6B98A",
+        "to": "#E26A2C",
+        "rgb": "238, 128, 60"
+      },
+      "screenshot": "/portfolio/bondolculinary.jpg",
+      "meta": {
+        "title": "Bondol Culinary - Cita Rasa Khas Bali, Sentuhan Modern",
+        "description": "Nikmati pengalaman kuliner khas Bali di Bondol Culinary Canggu. Sajian babi guling, bebek betutu, sate lilit, es daluman, dan kopi Kintamani dari bahan segar lokal.",
+        "image": null,
+        "logo": "https://t1.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://freedev.app/?i=1&size=128",
+        "publisher": "Bondol Culinary",
+        "lang": "id"
+      },
+      "provider": "microlink",
+      "fetchedAt": "2026-12-23T09:00:00.000Z"
+    },
     {
       "slug": "bondolresto",
       "url": "https://bondolresto.freehosting.dev/",

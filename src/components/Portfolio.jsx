@@ -212,37 +212,37 @@ function Portfolio() {
               />
             ))}
 
-            {/* CTA panel spans the remaining columns so the grid always stays balanced */}
+            {/* CTA card fills the last grid cell so the bento always stays balanced */}
             <motion.div
               variants={cardReveal}
               initial="hidden"
               whileInView="visible"
               viewport={{ once: true, margin: "-80px" }}
-              className="relative flex flex-col justify-center overflow-hidden rounded-[1.9rem] border border-white/[0.08] bg-gradient-to-br from-[#12213A] via-[#0C1526] to-[#0A1120] p-8 md:p-10 lg:col-span-2"
+              className="relative flex flex-col overflow-hidden rounded-[1.9rem] border border-white/[0.08] bg-gradient-to-br from-[#12213A] via-[#0C1526] to-[#0A1120] p-7 md:col-span-2 md:p-10 lg:col-span-1 lg:p-7 xl:p-8"
             >
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-sky-500/20 blur-[90px]"
+                className="pointer-events-none absolute -right-24 -top-24 h-64 w-64 rounded-full bg-sky-500/25 blur-[90px]"
               />
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute -bottom-28 left-1/4 h-72 w-72 rounded-full bg-indigo-500/20 blur-[100px]"
+                className="pointer-events-none absolute -bottom-28 -left-16 h-64 w-64 rounded-full bg-indigo-500/25 blur-[100px]"
               />
 
-              <div className="relative">
-                <span className="inline-flex items-center gap-2 rounded-full border border-sky-400/20 bg-sky-400/[0.08] px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.22em] text-sky-300">
+              <div className="relative flex h-full flex-col">
+                <span className="inline-flex w-fit items-center gap-2 rounded-full border border-sky-400/20 bg-sky-400/[0.08] px-3.5 py-1.5 text-[10px] font-semibold uppercase tracking-[0.22em] text-sky-300">
                   <Sparkles size={13} />
                   Open for Collaboration
                 </span>
 
-                <h3 className="mt-6 max-w-xl text-3xl font-black leading-tight tracking-tight text-white md:text-4xl">
+                <h3 className="mt-6 text-3xl font-black leading-tight tracking-tight text-white xl:text-[2rem]">
                   Have a similar product in mind?
-                  <span className="block bg-gradient-to-r from-sky-300 via-blue-400 to-indigo-400 bg-clip-text text-transparent">
+                  <span className="mt-1 block bg-gradient-to-r from-sky-300 via-blue-400 to-indigo-400 bg-clip-text text-transparent">
                     Let&apos;s build it together.
                   </span>
                 </h3>
 
-                <p className="mt-5 max-w-xl leading-8 text-slate-400">
+                <p className="mt-4 text-sm leading-7 text-slate-400">
                   I build web apps end-to-end — from UI/UX design and frontend
                   polish to backend architecture, REST API integration, and
                   deployment.
@@ -253,7 +253,7 @@ function Portfolio() {
                     (item) => (
                       <span
                         key={item}
-                        className="rounded-lg border border-white/[0.07] bg-white/[0.04] px-3 py-2 text-xs font-medium text-slate-300"
+                        className="rounded-lg border border-white/[0.07] bg-white/[0.04] px-2.5 py-1.5 text-[11px] font-medium text-slate-300"
                       >
                         {item}
                       </span>
@@ -261,17 +261,22 @@ function Portfolio() {
                   )}
                 </div>
 
-                <div className="mt-8">
-                  <a
-                    href="#contact"
-                    className="group/cta inline-flex items-center gap-2 rounded-full bg-sky-400 px-6 py-3.5 text-sm font-bold text-slate-950 transition hover:bg-sky-300"
-                  >
-                    Start a Project
-                    <ArrowUpRight
-                      size={16}
-                      className="transition-transform duration-300 group-hover/cta:-translate-y-0.5 group-hover/cta:translate-x-0.5"
-                    />
-                  </a>
+                <div className="mt-auto pt-8">
+                  <div className="border-t border-white/[0.07] pt-6">
+                    <a
+                      href="#contact"
+                      className="group/cta flex w-full items-center justify-center gap-2 rounded-full bg-sky-400 px-6 py-3.5 text-sm font-bold text-slate-950 transition hover:bg-sky-300 md:w-fit lg:w-full"
+                    >
+                      Start a Project
+                      <ArrowUpRight
+                        size={16}
+                        className="transition-transform duration-300 group-hover/cta:-translate-y-0.5 group-hover/cta:translate-x-0.5"
+                      />
+                    </a>
+                    <p className="mt-3 text-center text-[11px] text-slate-500">
+                      Based in Bali · Available for remote work
+                    </p>
+                  </div>
                 </div>
               </div>
             </motion.div>

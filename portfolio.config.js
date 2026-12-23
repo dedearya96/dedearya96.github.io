@@ -8,6 +8,17 @@
 // Order matters: entries are rendered top-to-bottom as listed here.
 export const portfolioProjects = [
   {
+    slug: "bondolculinary",
+    url: "https://bondolculinary.freedev.app/",
+    name: "Bondol Culinary",
+    kicker: "Balinese Fine Dining · Canggu",
+    summary:
+      "A modern taste of Bali in Canggu — babi guling, bebek betutu, sate lilit, and signature drinks crafted from fresh local ingredients.",
+    category: "Culinary & Dining",
+    features: ["Table Reservation", "Signature Menu", "Gallery", "Articles"],
+    accent: { from: "#F6B98A", to: "#E26A2C", rgb: "238, 128, 60" },
+  },
+  {
     slug: "bondolresto",
     url: "https://bondolresto.freehosting.dev/",
     name: "Bondol Resto",

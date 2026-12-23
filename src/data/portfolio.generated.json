@@ -1,6 +1,37 @@
 {
-  "generatedAt": "2026-12-23T09:00:00.000Z",
+  "generatedAt": "2026-12-23T12:00:00.000Z",
   "projects": [
+    {
+      "slug": "bondostay",
+      "url": "https://bondostay.wasmer.app/",
+      "host": "bondostay.wasmer.app",
+      "name": "Bondol Stay",
+      "kicker": "Handpicked Stays & Villas · Bali",
+      "summary": "A private escape in Bali — handpicked villas, boutique hotels, and retreats across Ubud, Seminyak, Uluwatu, and beyond, backed by a local concierge.",
+      "category": "Stays & Villas",
+      "features": [
+        "Stay Search",
+        "Concierge Booking",
+        "Destinations",
+        "Journal"
+      ],
+      "accent": {
+        "from": "#EAD2A0",
+        "to": "#CFA15A",
+        "rgb": "215, 178, 110"
+      },
+      "screenshot": "/portfolio/bondostay.jpg",
+      "meta": {
+        "title": "Bondol Stay - Find Your Perfect Stay in Paradise",
+        "description": "Handpicked villas, boutique hotels and private retreats across Bali - chosen with care, booked with a real Bali concierge. Explore our collection of stays in Ubud, Seminyak, Uluwatu, Canggu and beyond.",
+        "image": "https://bondostay.wasmer.app/storage/seo/96742b35-9f39-4459-abac-7e01ce020cfe.webp",
+        "logo": null,
+        "publisher": "bondostay.wasmer.app",
+        "lang": null
+      },
+      "provider": "direct-html",
+      "fetchedAt": "2026-12-23T12:00:00.000Z"
+    },
     {
       "slug": "bondolculinary",
       "url": "https://bondolculinary.freedev.app/",

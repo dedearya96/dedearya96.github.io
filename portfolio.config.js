@@ -8,6 +8,17 @@
 // Order matters: entries are rendered top-to-bottom as listed here.
 export const portfolioProjects = [
   {
+    slug: "bondostay",
+    url: "https://bondostay.wasmer.app/",
+    name: "Bondol Stay",
+    kicker: "Handpicked Stays & Villas · Bali",
+    summary:
+      "A private escape in Bali — handpicked villas, boutique hotels, and retreats across Ubud, Seminyak, Uluwatu, and beyond, backed by a local concierge.",
+    category: "Stays & Villas",
+    features: ["Stay Search", "Concierge Booking", "Destinations", "Journal"],
+    accent: { from: "#EAD2A0", to: "#CFA15A", rgb: "215, 178, 110" },
+  },
+  {
     slug: "bondolculinary",
     url: "https://bondolculinary.freedev.app/",
     name: "Bondol Culinary",

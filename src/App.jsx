@@ -16,9 +16,11 @@ import {
   Menu,
   MessageCircle,
   Monitor,
+  Moon,
   Palette,
   Smartphone,
   Sparkles,
+  Sun,
   Terminal,
   X,
   BriefcaseBusiness,
@@ -126,6 +128,21 @@ const techIcons = [
 
 function App() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [theme, setTheme] = useState(() => {
+    if (typeof document === "undefined") return "dark";
+    return document.documentElement.dataset.theme === "light" ? "light" : "dark";
+  });
+
+  const toggleTheme = () => {
+    const next = theme === "dark" ? "light" : "dark";
+    document.documentElement.dataset.theme = next;
+    try {
+      localStorage.setItem("theme", next);
+    } catch {
+      // Ignore storage restrictions; theme still applies for this visit.
+    }
+    setTheme(next);
+  };
 
   const navItems = [
     ["Home", "#home"],
@@ -146,7 +163,7 @@ function App() {
   };
 
   return (
-    <main className="min-h-screen overflow-hidden bg-[#080D18] text-white">
+    <main className="min-h-screen overflow-hidden bg-[color:var(--bg)] text-[color:var(--text-1)]">
       {/* Background */}
       <div className="pointer-events-none fixed inset-0 overflow-hidden">
         <div className="absolute -left-40 -top-40 h-96 w-96 rounded-full bg-blue-600/10 blur-[120px]" />
@@ -155,10 +172,10 @@ function App() {
       </div>
 
       {/* Navbar */}
-      <header className="fixed top-0 z-50 w-full border-b border-white/[0.06] bg-[#080D18]/80 backdrop-blur-xl">
+      <header className="fixed top-0 z-50 w-full border-b border-[color:var(--border-soft)] bg-[color:var(--bg-nav)] backdrop-blur-xl">
         <nav className="mx-auto flex max-w-7xl items-center justify-between px-6 py-5 lg:px-10">
           <a href="#home" className="text-xl font-black tracking-tight">
-            DEDEARYA<span className="text-sky-400">.DEV</span>
+            DEDEARYA<span className="text-[color:var(--accent-text-strong)]">.DEV</span>
           </a>
 
           <div className="hidden items-center gap-5 md:flex lg:gap-8">
@@ -166,37 +183,53 @@ function App() {
               <a
                 key={name}
                 href={link}
-                className="whitespace-nowrap text-sm text-slate-400 transition hover:text-sky-400"
+                className="whitespace-nowrap text-sm text-[color:var(--text-3)] transition hover:text-[color:var(--accent-text-strong)]"
               >
                 {name}
               </a>
             ))}
           </div>
 
-          <a
-            href="#contact"
-            className="hidden items-center gap-2 rounded-full border border-sky-400/30 bg-sky-400/10 px-5 py-2.5 text-sm font-semibold text-sky-300 transition hover:bg-sky-400 hover:text-slate-950 md:flex"
-          >
-            Let's Talk <ArrowUpRight size={16} />
-          </a>
+          <div className="flex items-center gap-2.5 md:gap-3">
+            <button
+              type="button"
+              onClick={toggleTheme}
+              aria-label={
+                theme === "dark"
+                  ? "Switch to light mode"
+                  : "Switch to dark mode"
+              }
+              title={theme === "dark" ? "Light mode" : "Dark mode"}
+              className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[color:var(--border)] bg-[color:var(--surface-2)] text-[color:var(--text-2)] transition hover:border-[color:var(--accent-border)] hover:text-[color:var(--accent-text-strong)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--accent-border)]"
+            >
+              {theme === "dark" ? <Sun size={18} /> : <Moon size={18} />}
+            </button>
 
-          <button
-            onClick={() => setMenuOpen(!menuOpen)}
-            className="text-white md:hidden bg-transparent"
-            aria-label="Toggle navigation"
-          >
-            {menuOpen ? <X /> : <Menu />}
-          </button>
+            <a
+              href="#contact"
+              className="hidden items-center gap-2 rounded-full border border-[color:var(--accent-border)] bg-[color:var(--accent-tint)] px-5 py-2.5 text-sm font-semibold text-[color:var(--accent-text)] transition hover:bg-[color:var(--accent)] hover:text-[color:var(--accent-solid-text)] md:flex"
+            >
+              Let's Talk <ArrowUpRight size={16} />
+            </a>
+
+            <button
+              onClick={() => setMenuOpen(!menuOpen)}
+              className="bg-transparent text-[color:var(--text-1)] md:hidden"
+              aria-label="Toggle navigation"
+            >
+              {menuOpen ? <X /> : <Menu />}
+            </button>
+          </div>
         </nav>
 
         {menuOpen && (
-          <div className="border-t border-white/10 bg-[#0B1220] px-6 py-5 md:hidden">
+          <div className="border-t border-[color:var(--border)] bg-[color:var(--bg-elevated)] px-6 py-5 md:hidden">
             {navItems.map(([name, link]) => (
               <a
                 key={name}
                 href={link}
                 onClick={() => setMenuOpen(false)}
-                className="block border-b border-white/5 py-3 text-slate-300"
+                className="block border-b border-[color:var(--border-soft)] py-3 text-[color:var(--text-2)]"
               >
                 {name}
               </a>
@@ -216,30 +249,30 @@ function App() {
             animate="visible"
             variants={reveal}
           >
-            <div className="mb-8 inline-flex items-center gap-2 rounded-full border border-emerald-400/20 bg-emerald-400/[0.07] px-4 py-2 text-xs font-medium text-emerald-300">
-              <span className="h-2 w-2 animate-pulse rounded-full bg-emerald-400" />
+            <div className="mb-8 inline-flex items-center gap-2 rounded-full border border-[color:var(--success-border)] bg-[color:var(--success-tint)] px-4 py-2 text-xs font-medium text-[color:var(--success-text)]">
+              <span className="h-2 w-2 animate-pulse rounded-full bg-[color:var(--success)]" />
               SOFTWARE ENGINEER & DEVELOPER
             </div>
 
-            <p className="mb-4 text-lg font-medium text-slate-400">
+            <p className="mb-4 text-lg font-medium text-[color:var(--text-3)]">
               Hello, I'm
             </p>
 
             <h1 className="text-5xl font-black leading-[1.1] tracking-tight md:text-7xl">
               I Gede Arya
               <br />
-              <span className="bg-gradient-to-r from-sky-300 via-blue-400 to-indigo-500 bg-clip-text text-transparent">
+              <span className="text-gradient">
                 Widnyana Putra
               </span>
             </h1>
 
-            <h2 className="mt-8 text-xl font-semibold text-slate-200 md:text-2xl">
+            <h2 className="mt-8 text-xl font-semibold text-[color:var(--text-1)] md:text-2xl">
               Full Stack Developer
-              <span className="text-sky-400"> & </span>
+              <span className="text-[color:var(--accent-text-strong)]"> & </span>
               Software Engineer
             </h2>
 
-            <p className="mt-5 max-w-xl text-base leading-8 text-slate-400">
+            <p className="mt-5 max-w-xl text-base leading-8 text-[color:var(--text-3)]">
               I design and develop digital solutions through modern web
               technologies and mobile applications. Passionate about
               transforming ideas into functional, scalable, and meaningful
@@ -249,7 +282,7 @@ function App() {
             <div className="mt-9 flex flex-wrap gap-4">
               <a
                 href="#contact"
-                className="group flex items-center gap-3 rounded-full bg-sky-400 px-7 py-4 font-bold text-slate-950 transition hover:bg-sky-300"
+                className="group flex items-center gap-3 rounded-full bg-[color:var(--accent)] px-7 py-4 font-bold text-[color:var(--accent-solid-text)] transition hover:bg-[color:var(--accent-hover)]"
               >
                 Get In Touch
                 <ArrowUpRight size={18} />
@@ -258,7 +291,7 @@ function App() {
               <a
                 href="/CV-Arya.pdf"
                 download
-                className="flex items-center gap-3 rounded-full border border-white/15 px-7 py-4 font-semibold text-white transition hover:border-sky-400 hover:text-sky-300"
+                className="flex items-center gap-3 rounded-full border border-[color:var(--border-strong)] px-7 py-4 font-semibold text-[color:var(--text-1)] transition hover:border-[color:var(--accent)] hover:text-[color:var(--accent-text)]"
               >
                 <Download size={18} />
                 Download CV
@@ -271,14 +304,14 @@ function App() {
                 target="_blank"
                 rel="noreferrer"
                 aria-label="GitHub"
-                className="text-slate-400 transition hover:text-sky-400"
+                className="text-[color:var(--text-3)] transition hover:text-[color:var(--accent-text-strong)]"
               >
                <Code2 size={22} />
               </a>
               <a
                 href="mailto:arya.widnyana96@gmail.com"
                 aria-label="Email"
-                className="text-slate-400 transition hover:text-sky-400"
+                className="text-[color:var(--text-3)] transition hover:text-[color:var(--accent-text-strong)]"
               >
                 <Mail size={22} />
               </a>
@@ -287,13 +320,13 @@ function App() {
                 target="_blank"
                 rel="noreferrer"
                 aria-label="WhatsApp"
-                className="text-slate-400 transition hover:text-sky-400"
+                className="text-[color:var(--text-3)] transition hover:text-[color:var(--accent-text-strong)]"
               >
                 <MessageCircle size={22} />
               </a>
-              <span className="h-6 w-px bg-white/10" />
-              <span className="flex items-center gap-2 text-sm text-slate-500">
-                <MapPin size={15} className="text-sky-400" />
+              <span className="h-6 w-px bg-[color:var(--border-strong)]" />
+              <span className="flex items-center gap-2 text-sm text-[color:var(--text-4)]">
+                <MapPin size={15} className="text-[color:var(--accent-text-strong)]" />
                 Bali, Indonesia
               </span>
             </div>
@@ -308,69 +341,69 @@ function App() {
           >
             <div className="absolute inset-5 rounded-full bg-blue-500/20 blur-[90px]" />
 
-            <div className="relative rounded-[2rem] border border-white/10 bg-gradient-to-br from-[#17243A] to-[#0C1423] p-7 shadow-2xl shadow-blue-950/40">
-              <div className="flex items-center justify-between border-b border-white/10 pb-5">
+            <div className="relative rounded-[2rem] border border-[color:var(--border)] bg-gradient-to-br from-[color:var(--hero-card-from)] to-[color:var(--hero-card-to)] p-7 hero-card-shadow">
+              <div className="flex items-center justify-between border-b border-[color:var(--border)] pb-5">
                 <div className="flex gap-2">
                   <span className="h-3 w-3 rounded-full bg-red-400" />
                   <span className="h-3 w-3 rounded-full bg-yellow-400" />
                   <span className="h-3 w-3 rounded-full bg-green-400" />
                 </div>
-                <span className="font-mono text-xs text-slate-500">
+                <span className="font-mono text-xs text-[color:var(--text-4)]">
                   developer.js
                 </span>
               </div>
 
               <div className="space-y-5 py-8 font-mono text-sm">
-                <p className="text-slate-500">// A little about me</p>
+                <p className="text-[color:var(--text-4)]">// A little about me</p>
                 <p>
-                  <span className="text-purple-400">const</span>{" "}
-                  <span className="text-sky-300">developer</span>{" "}
+                  <span className="text-[color:var(--code-purple)]">const</span>{" "}
+                  <span className="text-[color:var(--accent-text)]">developer</span>{" "}
                   = {"{"}
                 </p>
                 <div className="space-y-3 pl-5">
                   <p>
-                    <span className="text-slate-400">name:</span>{" "}
-                    <span className="text-emerald-300">"Arya"</span>,
+                    <span className="text-[color:var(--text-3)]">name:</span>{" "}
+                    <span className="text-[color:var(--success-text)]">"Arya"</span>,
                   </p>
                   <p>
-                    <span className="text-slate-400">role:</span>{" "}
-                    <span className="text-emerald-300">"Full Stack"</span>,
+                    <span className="text-[color:var(--text-3)]">role:</span>{" "}
+                    <span className="text-[color:var(--success-text)]">"Full Stack"</span>,
                   </p>
                   <p>
-                    <span className="text-slate-400">passion:</span>{" "}
-                    <span className="text-emerald-300">"Building"</span>,
+                    <span className="text-[color:var(--text-3)]">passion:</span>{" "}
+                    <span className="text-[color:var(--success-text)]">"Building"</span>,
                   </p>
                   <p>
-                    <span className="text-slate-400">focus:</span>{" "}
-                    <span className="text-emerald-300">"Innovation"</span>,
+                    <span className="text-[color:var(--text-3)]">focus:</span>{" "}
+                    <span className="text-[color:var(--success-text)]">"Innovation"</span>,
                   </p>
                   <p>
-                    <span className="text-slate-400">mindset:</span>{" "}
-                    <span className="text-emerald-300">"Keep Learning"</span>
+                    <span className="text-[color:var(--text-3)]">mindset:</span>{" "}
+                    <span className="text-[color:var(--success-text)]">"Keep Learning"</span>
                   </p>
                 </div>
-                <p className="text-sky-300">{"}"}</p>
-                <div className="rounded-xl border border-sky-400/20 bg-sky-400/5 p-4">
-                  <div className="mb-3 flex items-center gap-2 text-xs text-sky-300">
+                <p className="text-[color:var(--accent-text)]">{"}"}</p>
+                <div className="rounded-xl border border-[color:var(--accent-border-soft)] bg-[color:var(--accent-tint-soft)] p-4">
+                  <div className="mb-3 flex items-center gap-2 text-xs text-[color:var(--accent-text)]">
                     <Sparkles size={14} /> CURRENT FOCUS
                   </div>
-                  <p className="text-sm leading-6 text-slate-300">
+                  <p className="text-sm leading-6 text-[color:var(--text-2)]">
                     Creating impactful digital experiences with technology.
                   </p>
                 </div>
               </div>
 
-              <div className="flex items-center justify-between border-t border-white/10 pt-5 text-xs text-slate-500">
+              <div className="flex items-center justify-between border-t border-[color:var(--border)] pt-5 text-xs text-[color:var(--text-4)]">
                 <span>Based in Bali, Indonesia</span>
-                <span className="text-sky-400">v.2026</span>
+                <span className="text-[color:var(--accent-text-strong)]">v.2026</span>
               </div>
             </div>
 
-            <div className="absolute -right-5 top-16 rounded-xl border border-white/10 bg-[#111D30] p-4 shadow-xl">
-              <Code2 className="text-sky-400" size={27} />
+            <div className="absolute -right-5 top-16 rounded-xl border border-[color:var(--border)] bg-[color:var(--bg-chip)] p-4 shadow-xl">
+              <Code2 className="text-[color:var(--accent-text-strong)]" size={27} />
             </div>
-            <div className="absolute -bottom-5 -left-5 rounded-xl border border-white/10 bg-[#111D30] p-4 shadow-xl">
-              <Smartphone className="text-indigo-400" size={27} />
+            <div className="absolute -bottom-5 -left-5 rounded-xl border border-[color:var(--border)] bg-[color:var(--bg-chip)] p-4 shadow-xl">
+              <Smartphone className="text-[color:var(--indigo)]" size={27} />
             </div>
           </motion.div>
         </div>
@@ -392,22 +425,22 @@ function App() {
             />
 
             <div className="grid gap-8 lg:grid-cols-[1.3fr_0.7fr]">
-              <div className="rounded-3xl border border-white/[0.08] bg-white/[0.025] p-8 md:p-10">
+              <div className="rounded-3xl border border-[color:var(--border)] bg-[color:var(--surface)] p-8 md:p-10">
                 <h3 className="mb-5 text-2xl font-bold">
                   Turning Ideas Into
-                  <span className="text-sky-400"> Digital Solutions.</span>
+                  <span className="text-[color:var(--accent-text-strong)]"> Digital Solutions.</span>
                 </h3>
-                <p className="leading-8 text-slate-400">
+                <p className="leading-8 text-[color:var(--text-3)]">
                   I am an Information Systems graduate from ITB STIKOM BALI
                   with a strong interest in software engineering and digital
                   product development.
                 </p>
-                <p className="mt-5 leading-8 text-slate-400">
+                <p className="mt-5 leading-8 text-[color:var(--text-3)]">
                   My technical interests include full stack web development,
                   mobile application development, database management,
                   REST API integration, and user interface design.
                 </p>
-                <p className="mt-5 leading-8 text-slate-400">
+                <p className="mt-5 leading-8 text-[color:var(--text-3)]">
                   I enjoy learning new technologies, solving technical
                   challenges, and creating applications that provide
                   meaningful value to users.
@@ -415,20 +448,20 @@ function App() {
               </div>
 
               <div className="grid grid-cols-2 gap-4">
-                <div className="rounded-3xl border border-white/[0.08] bg-gradient-to-br from-sky-500/10 to-transparent p-6">
-                  <GraduationCap className="mb-5 text-sky-400" size={30} />
+                <div className="rounded-3xl border border-[color:var(--border)] bg-gradient-to-br from-sky-500/10 to-transparent p-6">
+                  <GraduationCap className="mb-5 text-[color:var(--accent-text-strong)]" size={30} />
                   <p className="text-3xl font-black">3.56</p>
-                  <p className="mt-2 text-sm text-slate-400">GPA / 4.00</p>
+                  <p className="mt-2 text-sm text-[color:var(--text-3)]">GPA / 4.00</p>
                 </div>
-                <div className="rounded-3xl border border-white/[0.08] bg-gradient-to-br from-indigo-500/10 to-transparent p-6">
-                  <Award className="mb-5 text-indigo-400" size={30} />
+                <div className="rounded-3xl border border-[color:var(--border)] bg-gradient-to-br from-indigo-500/10 to-transparent p-6">
+                  <Award className="mb-5 text-[color:var(--indigo)]" size={30} />
                   <p className="text-xl font-black">Cumlaude</p>
-                  <p className="mt-2 text-sm text-slate-400">Academic Predicate</p>
+                  <p className="mt-2 text-sm text-[color:var(--text-3)]">Academic Predicate</p>
                 </div>
-                <div className="col-span-2 rounded-3xl border border-white/[0.08] bg-white/[0.025] p-6">
-                  <Globe className="mb-4 text-sky-400" size={27} />
+                <div className="col-span-2 rounded-3xl border border-[color:var(--border)] bg-[color:var(--surface)] p-6">
+                  <Globe className="mb-4 text-[color:var(--accent-text-strong)]" size={27} />
                   <h4 className="font-bold">Based in Indonesia</h4>
-                  <p className="mt-2 text-sm text-slate-400">
+                  <p className="mt-2 text-sm text-[color:var(--text-3)]">
                     Bali, Indonesia · Open to collaboration and opportunities.
                   </p>
                 </div>
@@ -456,7 +489,7 @@ function App() {
               description="Technologies and tools listed in my technical skill set."
             />
 
-            <div className="mb-10 rounded-3xl border border-white/[0.08] bg-white/[0.025] p-7 md:p-10">
+            <div className="mb-10 rounded-3xl border border-[color:var(--border)] bg-[color:var(--surface)] p-7 md:p-10">
               <h3 className="mb-7 text-lg font-bold">Technology Ecosystem</h3>
               <div className="flex flex-wrap items-center gap-5">
                 {techIcons.map((tech) => (
@@ -483,9 +516,9 @@ function App() {
                     whileInView="visible"
                     viewport={{ once: true }}
                     transition={{ delay: index * 0.08 }}
-                    className="group rounded-2xl border border-white/[0.08] bg-white/[0.025] p-7 transition duration-300 hover:-translate-y-2 hover:border-sky-400/40 hover:bg-sky-400/[0.04]"
+                    className="group rounded-2xl border border-[color:var(--border)] bg-[color:var(--surface)] p-7 transition duration-300 hover:-translate-y-2 hover:border-[color:var(--accent-border)] hover:bg-[color:var(--accent-tint-soft)]"
                   >
-                    <div className="mb-6 flex h-12 w-12 items-center justify-center rounded-xl bg-sky-400/10 text-sky-400">
+                    <div className="mb-6 flex h-12 w-12 items-center justify-center rounded-xl bg-[color:var(--accent-tint)] text-[color:var(--accent-text-strong)]">
                       <Icon size={24} />
                     </div>
                     <h3 className="mb-5 text-lg font-bold">{skill.title}</h3>
@@ -493,7 +526,7 @@ function App() {
                       {skill.items.map((item) => (
                         <span
                           key={item}
-                          className="rounded-lg border border-white/[0.07] bg-white/[0.04] px-3 py-2 text-xs text-slate-300 transition hover:border-sky-400/30 hover:text-sky-300"
+                          className="rounded-lg border border-[color:var(--border-soft)] bg-[color:var(--surface-2)] px-3 py-2 text-xs text-[color:var(--text-2)] transition hover:border-[color:var(--accent-border)] hover:text-[color:var(--accent-text)]"
                         >
                           {item}
                         </span>
@@ -522,7 +555,7 @@ function App() {
               description="My educational journey and academic background."
             />
 
-            <div className="relative ml-3 space-y-8 border-l border-sky-400/20 pl-8">
+            <div className="relative ml-3 space-y-8 border-l border-[color:var(--accent-border-soft)] pl-8">
               {education.map((item, index) => {
                 const Icon = item.icon;
                 return (
@@ -532,29 +565,29 @@ function App() {
                     initial="hidden"
                     whileInView="visible"
                     viewport={{ once: true }}
-                    className="relative rounded-2xl border border-white/[0.08] bg-white/[0.025] p-7 transition hover:border-sky-400/30"
+                    className="relative rounded-2xl border border-[color:var(--border)] bg-[color:var(--surface)] p-7 transition hover:border-[color:var(--accent-border)]"
                   >
-                    <div className="absolute -left-[41px] top-8 flex h-5 w-5 items-center justify-center rounded-full border-4 border-[#080D18] bg-sky-400" />
+                    <div className="absolute -left-[41px] top-8 flex h-5 w-5 items-center justify-center rounded-full border-4 border-[color:var(--bg)] bg-[color:var(--accent)]" />
                     <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-center">
                       <div>
                         <div className="mb-3 flex items-center gap-3">
-                          <Icon size={20} className="text-sky-400" />
-                          <span className="text-sm font-medium text-sky-300">
+                          <Icon size={20} className="text-[color:var(--accent-text-strong)]" />
+                          <span className="text-sm font-medium text-[color:var(--accent-text)]">
                             {item.period}
                           </span>
                         </div>
                         <h3 className="text-xl font-bold">{item.school}</h3>
-                        <p className="mt-2 text-sm text-slate-400">
+                        <p className="mt-2 text-sm text-[color:var(--text-3)]">
                           {item.degree}
                         </p>
                         {item.detail && (
-                          <p className="mt-3 text-sm font-semibold text-sky-300">
+                          <p className="mt-3 text-sm font-semibold text-[color:var(--accent-text)]">
                             {item.detail} · {item.highlight}
                           </p>
                         )}
                       </div>
                       {index === 0 && (
-                        <span className="w-fit rounded-full border border-emerald-400/20 bg-emerald-400/10 px-4 py-2 text-xs font-semibold text-emerald-300">
+                        <span className="w-fit rounded-full border border-[color:var(--success-border)] bg-[color:var(--success-tint)] px-4 py-2 text-xs font-semibold text-[color:var(--success-text)]">
                           Graduated
                         </span>
                       )}
@@ -586,11 +619,11 @@ function App() {
               {certificates.map((certificate) => (
                 <div
                   key={certificate}
-                  className="rounded-2xl border border-white/[0.08] bg-white/[0.025] p-6 transition hover:border-sky-400/40 hover:bg-sky-400/[0.04]"
+                  className="rounded-2xl border border-[color:var(--border)] bg-[color:var(--surface)] p-6 transition hover:border-[color:var(--accent-border)] hover:bg-[color:var(--accent-tint-soft)]"
                 >
-                  <Award className="mb-6 text-sky-400" size={30} />
+                  <Award className="mb-6 text-[color:var(--accent-text-strong)]" size={30} />
                   <h3 className="font-semibold leading-7">{certificate}</h3>
-                  <div className="mt-5 flex items-center gap-2 text-xs text-emerald-300">
+                  <div className="mt-5 flex items-center gap-2 text-xs text-[color:var(--success-text)]">
                     <CheckCircle2 size={15} />
                     Certificate listed in CV
                   </div>
@@ -603,16 +636,16 @@ function App() {
 
       {/* Personal qualities */}
       <section className="relative px-6 py-20 lg:px-10">
-        <div className="mx-auto max-w-7xl rounded-3xl border border-white/[0.08] bg-gradient-to-br from-[#13213A] to-[#0B1220] p-8 md:p-12">
+        <div className="mx-auto max-w-7xl rounded-3xl border border-[color:var(--border)] bg-gradient-to-br from-[color:var(--feature-from)] to-[color:var(--feature-to)] p-8 md:p-12">
           <div className="grid gap-10 lg:grid-cols-2 lg:items-center">
             <div>
-              <p className="mb-3 text-sm font-semibold uppercase tracking-[0.3em] text-sky-400">
+              <p className="mb-3 text-sm font-semibold uppercase tracking-[0.3em] text-[color:var(--accent-text-strong)]">
                 Beyond Technology
               </p>
               <h2 className="text-3xl font-black md:text-4xl">
                 Personal Qualities
               </h2>
-              <p className="mt-5 leading-8 text-slate-400">
+              <p className="mt-5 leading-8 text-[color:var(--text-3)]">
                 Strong personal values are an important part of creating
                 meaningful work and collaborating with others.
               </p>
@@ -621,9 +654,9 @@ function App() {
               {qualities.map((quality) => (
                 <div
                   key={quality}
-                  className="flex items-center gap-2 rounded-xl border border-white/10 bg-white/[0.04] p-4 text-sm font-medium text-slate-200"
+                  className="flex items-center gap-2 rounded-xl border border-[color:var(--border)] bg-[color:var(--surface-2)] p-4 text-sm font-medium text-[color:var(--text-1)]"
                 >
-                  <CheckCircle2 size={16} className="shrink-0 text-sky-400" />
+                  <CheckCircle2 size={16} className="shrink-0 text-[color:var(--accent-text-strong)]" />
                   {quality}
                 </div>
               ))}
@@ -641,16 +674,16 @@ function App() {
             whileInView="visible"
             viewport={{ once: true }}
           >
-            <p className="mb-4 text-sm font-semibold uppercase tracking-[0.3em] text-sky-400">
+            <p className="mb-4 text-sm font-semibold uppercase tracking-[0.3em] text-[color:var(--accent-text-strong)]">
               06 — Get In Touch
             </p>
             <h2 className="text-4xl font-black leading-tight md:text-6xl">
               Let's Build Something
-              <span className="block bg-gradient-to-r from-sky-300 to-indigo-400 bg-clip-text text-transparent">
+              <span className="block text-gradient">
                 Amazing Together.
               </span>
             </h2>
-            <p className="mx-auto mt-7 max-w-xl leading-8 text-slate-400">
+            <p className="mx-auto mt-7 max-w-xl leading-8 text-[color:var(--text-3)]">
               Have a project, collaboration, or opportunity in mind?
               Feel free to reach out. I'd love to connect with you.
             </p>
@@ -658,7 +691,7 @@ function App() {
             <div className="mt-10 flex flex-wrap justify-center gap-4">
               <a
                 href="mailto:arya.widnyana96@gmail.com"
-                className="flex items-center gap-3 rounded-full bg-sky-400 px-7 py-4 font-bold text-slate-950 transition hover:bg-sky-300"
+                className="flex items-center gap-3 rounded-full bg-[color:var(--accent)] px-7 py-4 font-bold text-[color:var(--accent-solid-text)] transition hover:bg-[color:var(--accent-hover)]"
               >
                 <Mail size={19} />
                 Send Me an Email
@@ -668,7 +701,7 @@ function App() {
                 href="https://wa.me/6282236292106"
                 target="_blank"
                 rel="noreferrer"
-                className="flex items-center gap-3 rounded-full border border-white/15 px-7 py-4 font-semibold text-white transition hover:border-emerald-400 hover:text-emerald-300"
+                className="flex items-center gap-3 rounded-full border border-[color:var(--border-strong)] px-7 py-4 font-semibold text-[color:var(--text-1)] transition hover:border-[color:var(--success)] hover:text-[color:var(--success-text)]"
               >
                 <MessageCircle size={19} />
                 WhatsApp
@@ -680,7 +713,7 @@ function App() {
                 href="https://github.com/dedearya96"
                 target="_blank"
                 rel="noreferrer"
-                className="rounded-full border border-white/10 p-4 text-slate-400 transition hover:border-sky-400 hover:text-sky-400"
+                className="rounded-full border border-[color:var(--border)] p-4 text-[color:var(--text-3)] transition hover:border-[color:var(--accent)] hover:text-[color:var(--accent-text-strong)]"
               >
                 <Code2 size={21} />
               </a>
@@ -688,7 +721,7 @@ function App() {
                 href="https://official.trafaline.com"
                 target="_blank"
                 rel="noreferrer"
-                className="rounded-full border border-white/10 p-4 text-slate-400 transition hover:border-sky-400 hover:text-sky-400"
+                className="rounded-full border border-[color:var(--border)] p-4 text-[color:var(--text-3)] transition hover:border-[color:var(--accent)] hover:text-[color:var(--accent-text-strong)]"
               >
                 <Globe size={21} />
               </a>
@@ -698,17 +731,17 @@ function App() {
       </section>
 
       {/* Footer */}
-      <footer className="border-t border-white/[0.07] px-6 py-8 lg:px-10">
+      <footer className="border-t border-[color:var(--border-soft)] px-6 py-8 lg:px-10">
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 text-center sm:flex-row">
           <a href="#home" className="text-lg font-black">
-            DEDEARYA<span className="text-sky-400">.DEV</span>
+            DEDEARYA<span className="text-[color:var(--accent-text-strong)]">.DEV</span>
           </a>
-          <p className="text-xs text-slate-500">
+          <p className="text-xs text-[color:var(--text-4)]">
             © {new Date().getFullYear()} I Gede Arya Widnyana Putra. All rights reserved.
           </p>
           <a
             href="#home"
-            className="flex items-center gap-2 text-xs text-slate-400 transition hover:text-sky-400"
+            className="flex items-center gap-2 text-xs text-[color:var(--text-3)] transition hover:text-[color:var(--accent-text-strong)]"
           >
             Back to top <ArrowDown className="rotate-180" size={14} />
           </a>

@@ -251,7 +251,7 @@ function App() {
           >
             <div className="mb-8 inline-flex items-center gap-2 rounded-full border border-[color:var(--success-border)] bg-[color:var(--success-tint)] px-4 py-2 text-xs font-medium text-[color:var(--success-text)]">
               <span className="h-2 w-2 animate-pulse rounded-full bg-[color:var(--success)]" />
-              SOFTWARE ENGINEER & DEVELOPER
+              FULL STACK ENGINEER & AI ENGINEER
             </div>
 
             <p className="mb-4 text-lg font-medium text-[color:var(--text-3)]">
@@ -267,9 +267,9 @@ function App() {
             </h1>
 
             <h2 className="mt-8 text-xl font-semibold text-[color:var(--text-1)] md:text-2xl">
-              Full Stack Developer
+              Full Stack Engineer
               <span className="text-[color:var(--accent-text-strong)]"> & </span>
-              Software Engineer
+              AI Engineer
             </h2>
 
             <p className="mt-5 max-w-xl text-base leading-8 text-[color:var(--text-3)]">

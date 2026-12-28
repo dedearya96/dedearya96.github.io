@@ -1,6 +1,37 @@
 {
-  "generatedAt": "2026-12-23T12:00:00.000Z",
+  "generatedAt": "2026-12-28T14:25:08.878Z",
   "projects": [
+    {
+      "slug": "adekbondol",
+      "url": "https://adekbondol.wasmer.app/",
+      "host": "adekbondol.wasmer.app",
+      "name": "Adek Bondol",
+      "kicker": "AI Workspace · Duoloka Teams",
+      "summary": "A premium AI workspace uniting chat, web search, deep research, and autonomous multi-step agents in one transparent, source-backed interface.",
+      "category": "AI & Productivity",
+      "features": [
+        "Multi-Agent Chat",
+        "Web Search",
+        "Deep Research",
+        "Autonomous Tasks"
+      ],
+      "accent": {
+        "from": "#F2D089",
+        "to": "#D9A441",
+        "rgb": "226, 176, 84"
+      },
+      "screenshot": "/portfolio/adekbondol.jpg",
+      "meta": {
+        "title": "Adek Bondol — AI Workspace",
+        "description": "Adek Bondol — ruang kerja AI premium dengan Chat, Web Search Agent, AI Research Agent, dan Autonomous Agent.",
+        "image": null,
+        "logo": null,
+        "publisher": "adekbondol.wasmer.app",
+        "lang": null
+      },
+      "provider": "direct-html",
+      "fetchedAt": "2026-12-28T14:25:08.878Z"
+    },
     {
       "slug": "bondostay",
       "url": "https://bondostay.wasmer.app/",

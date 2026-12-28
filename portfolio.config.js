@@ -8,6 +8,17 @@
 // Order matters: entries are rendered top-to-bottom as listed here.
 export const portfolioProjects = [
   {
+    slug: "adekbondol",
+    url: "https://adekbondol.wasmer.app/",
+    name: "Adek Bondol",
+    kicker: "AI Workspace · Duoloka Teams",
+    summary:
+      "A premium AI workspace uniting chat, web search, deep research, and autonomous multi-step agents in one transparent, source-backed interface.",
+    category: "AI & Productivity",
+    features: ["Multi-Agent Chat", "Web Search", "Deep Research", "Autonomous Tasks"],
+    accent: { from: "#F2D089", to: "#D9A441", rgb: "226, 176, 84" },
+  },
+  {
     slug: "bondostay",
     url: "https://bondostay.wasmer.app/",
     name: "Bondol Stay",

@@ -212,13 +212,13 @@ function Portfolio() {
               />
             ))}
 
-            {/* CTA banner spans the full grid width below the project cards */}
+            {/* CTA banner spans the remaining columns so the grid always stays balanced */}
             <motion.div
               variants={cardReveal}
               initial="hidden"
               whileInView="visible"
               viewport={{ once: true, margin: "-80px" }}
-              className="relative overflow-hidden rounded-[1.9rem] border border-[color:var(--border)] bg-gradient-to-br from-[color:var(--cta-from)] via-[color:var(--cta-via)] to-[color:var(--cta-to)] p-8 md:col-span-2 md:p-10 lg:col-span-3 lg:p-12"
+              className="relative flex flex-col justify-center overflow-hidden rounded-[1.9rem] border border-[color:var(--border)] bg-gradient-to-br from-[color:var(--cta-from)] via-[color:var(--cta-via)] to-[color:var(--cta-to)] p-8 md:col-span-2 md:p-10 lg:col-span-2 lg:p-10 xl:p-12"
             >
               <div
                 aria-hidden="true"
@@ -229,7 +229,7 @@ function Portfolio() {
                 className="pointer-events-none absolute -bottom-28 left-1/3 h-72 w-72 rounded-full bg-[color:var(--cta-glow-2)] blur-[100px]"
               />
 
-              <div className="relative grid gap-8 lg:grid-cols-[1.35fr_0.65fr] lg:items-end">
+              <div className="relative grid gap-8 lg:grid-cols-[1.3fr_0.7fr] lg:items-end">
                 <div>
                   <span className="inline-flex w-fit items-center gap-2 rounded-full border border-[color:var(--accent-border-soft)] bg-[color:var(--accent-tint)] px-3.5 py-1.5 text-[10px] font-semibold uppercase tracking-[0.22em] text-[color:var(--accent-text)]">
                     <Sparkles size={13} />
